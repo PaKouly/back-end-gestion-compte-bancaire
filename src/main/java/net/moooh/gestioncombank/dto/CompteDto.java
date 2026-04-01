@@ -12,7 +12,7 @@ import java.util.Date;
 @NoArgsConstructor
 
 public class CompteDto {
-    private long ClientId;
+    private long clientId;
 
     private double balance;
 

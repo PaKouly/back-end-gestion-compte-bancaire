@@ -12,13 +12,15 @@ import java.util.Date;
 @NoArgsConstructor
 
 public class OperationDto {
-    long compteId;
+    Long compteId;
 
     private double amount;
 
     private Date dateOperation;
 
     private TypeOperation typeOperation;
-
+    private String  numCompte;
     private String numOperation;
+    private String  numCompteDestination;
+    private String  numCompteSource;
 }

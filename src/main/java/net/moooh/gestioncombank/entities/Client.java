@@ -21,7 +21,6 @@ public class Client implements Serializable {
     private long id;
     private String name;
     private String username;
-    private String password;
     private String email;
     private String telephone;
     @JsonFormat(pattern = "yyyy-MM-dd")

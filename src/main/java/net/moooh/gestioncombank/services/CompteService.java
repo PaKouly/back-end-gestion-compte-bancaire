@@ -13,4 +13,7 @@ public interface CompteService {
     List<Compte> findAllComptes();
     List<CompteCourant> findAllCompteCourants();
     Compte findCompteBynumCompte(String numCompte);
+    boolean activeCompte(String numCompte);
+    boolean deactiveCompte(String numCompte);
+
 }

@@ -22,7 +22,6 @@ public class ClientServiceImpl implements ClientService {
         Client client= new Client();
         client.setName(clientDto.getName());
         client.setEmail(clientDto.getEmail());
-        client.setPassword(clientDto.getPassword());
         client.setDateNaissance(clientDto.getDateNaissance());
         client.setUsername(clientDto.getUsername());
         client.setTelephone(clientDto.getTelephone());
@@ -39,4 +38,5 @@ public class ClientServiceImpl implements ClientService {
     public List<Client> findAllClients() {
         return this.clientRepository.findAll();
     }
+
 }

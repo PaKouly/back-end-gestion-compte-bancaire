@@ -89,6 +89,30 @@ public class CompteServiceImpl implements CompteService {
         return this.compteRepository.findByNumCompte(numCompte).get();
     }
 
+    @Override
+    public boolean activeCompte(String numCompte) {
+        Optional<Compte> compteOptional=compteRepository.findByNumCompte(numCompte);
+        if(compteOptional.isPresent() && compteOptional.get().getStatus().equals(AccountStatus.SUSPENDED)){
+            Compte compte = compteOptional.get();
+            compte.setStatus(AccountStatus.ACTIVATED);
+            this.compteRepository.save(compte);
+            return true;
+        }
+        return false;
+    }
+
+    @Override
+    public boolean deactiveCompte(String numCompte) {
+        Optional<Compte> compteOptional=compteRepository.findByNumCompte(numCompte);
+        if(compteOptional.isPresent() && compteOptional.get().getStatus().equals(AccountStatus.ACTIVATED)){
+            Compte compte = compteOptional.get();
+            compte.setStatus(AccountStatus.SUSPENDED);
+            this.compteRepository.save(compte);
+            return true;
+        }
+        return false;
+    }
+
     private String generatetNumCompte() {
         Random random= new Random();
         StringBuilder stringBuilder= new StringBuilder();
